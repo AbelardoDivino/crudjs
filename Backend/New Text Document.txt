@@ -1,0 +1,44 @@
+drop database campeonato;
+create database campeonato;
+use campeonato;
+
+create table ligas (
+    id int primary key auto_increment,
+    nome varchar(100) not null
+) engine=InnoDB;
+
+create table times (
+    id int primary key auto_increment,
+    nome varchar(100) not null,
+    liga_id int,
+    constraint fk_times_ligas
+    foreign key (liga_id) references ligas(id)
+    on delete cascade
+    on update cascade
+) engine=InnoDB;
+
+create table jogadores (
+    id int primary key auto_increment,
+    nome varchar(100) not null,
+    time_id int,
+    constraint fk_jogadores_times
+    foreign key (time_id) references times(id)
+    on delete cascade
+    on update cascade
+) engine=InnoDB;
+
+create table jogos (
+    id int primary key auto_increment,
+    time_casa_id int,
+    time_visitante_id int,
+    liga_id int,
+    data_jogo date,
+    gols_casa int default 0,
+    gols_visitante int default 0,
+    constraint fk_jogos_time_casa
+    foreign key (time_casa_id) references times(id),
+    constraint fk_jogos_time_visitante
+    foreign key (time_visitante_id) references times(id),
+    constraint fk_jogos_ligas
+    foreign key (liga_id) references ligas(id)
+) engine=InnoDB;	
